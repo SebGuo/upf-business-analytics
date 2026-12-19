@@ -115,7 +115,7 @@ el("export").onclick = () => {
   const u = URL.createObjectURL(new Blob(["\ufeff" + body], { type: "text/csv;charset=utf-8" }));
   const link = document.createElement("a");
   link.href = u;
-  link.download = "UPF-" + id + "-" + (page + 1) + ".csv";
+  link.download = "UPF-" + caseCode[id] + "-" + (page + 1) + ".csv";
   link.click();
   setTimeout(() => URL.revokeObjectURL(u), 1500);
 };

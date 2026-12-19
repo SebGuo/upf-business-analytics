@@ -12,14 +12,16 @@ Six case studies connect strategy and operations decisions to Python and SQL ana
 
 | Case | Code and methods | Decision | Dashboard |
 |---|---|---|---|
-| UPF / 04 | [Financial sentiment and LLM evaluation](https://github.com/SebGuo/ai-financial-sentiment-analytics) | Which customer complaints need review? Which language models merit a retest? | [Open ↗](https://sebguo.github.io/ai-financial-sentiment-analytics/) |
-| UPF / 05 | [Capacity and facility location](https://github.com/SebGuo/operations-resource-optimisation) | How much does a 10% capacity reserve cost across a five-site network? | [Open ↗](https://sebguo.github.io/operations-resource-optimisation/) |
-| UPF / 06 | [BlockBuddy financial strategy](https://github.com/SebGuo/business-strategy-financial-planning) | Can the platform fund its launch if advertising arrives late? | [Open ↗](https://sebguo.github.io/business-strategy-financial-planning/) |
-| UPF / 07 | [Barcelona rental pricing](https://github.com/SebGuo/rental-pricing-analytics) | Which nightly prices should a small team investigate first? | [Open ↗](https://sebguo.github.io/rental-pricing-analytics/) |
-| UPF / 08 | [Size assortment and inventory](https://github.com/SebGuo/size-assortment-inventory-planning) | How many sizes should the team stock and in what quantities? | [Open ↗](https://sebguo.github.io/size-assortment-inventory-planning/) |
-| UPF / 09 | [Retention and churn](https://github.com/SebGuo/customer-retention-analytics) | How much churn is concentrated in the highest-risk fifth? | [Open ↗](https://sebguo.github.io/customer-retention-analytics/) |
+| **A01** | [Financial Sentiment & Customer Intelligence](https://github.com/SebGuo/ai-financial-sentiment-analytics) | Which customer complaints need review? Which language models merit a retest? | [Open ↗](https://sebguo.github.io/ai-financial-sentiment-analytics/) |
+| **A02** | [Operations Strategy & Resource Optimisation](https://github.com/SebGuo/operations-resource-optimisation) | How much does a 10% capacity reserve cost across a five-site network? | [Open ↗](https://sebguo.github.io/operations-resource-optimisation/) |
+| **A03** | [Business Strategy & Financial Planning / BlockBuddy](https://github.com/SebGuo/business-strategy-financial-planning) | Can the platform fund its launch if advertising arrives late? | [Open ↗](https://sebguo.github.io/business-strategy-financial-planning/) |
+| **A04** | [Pricing Strategy & Predictive Analytics](https://github.com/SebGuo/rental-pricing-analytics) | Which nightly prices should a small team investigate first? | [Open ↗](https://sebguo.github.io/rental-pricing-analytics/) |
+| **A05** | [Size Assortment & Inventory Planning](https://github.com/SebGuo/size-assortment-inventory-planning) | How many sizes should the team stock and in what quantities? | [Open ↗](https://sebguo.github.io/size-assortment-inventory-planning/) |
+| **A06** | [Customer Retention & Churn Analytics](https://github.com/SebGuo/customer-retention-analytics) | How much churn is concentrated in the highest-risk fifth? | [Open ↗](https://sebguo.github.io/customer-retention-analytics/) |
 
-The monitoring example uses synthetic feedback. The financial language model scores come from an earlier group study. BlockBuddy is a thesis business plan with projected revenue and costs. Its market research covers 120 survey responses. Each case documents its own assumptions and attribution.
+A01 combines a UPF team benchmark of financial news models with a separate simulated customer feedback application. It counts as one project. BlockBuddy is a thesis business plan with projected revenue and costs. Its market research covers 120 survey responses. Each case documents its own assumptions and attribution.
+
+The public labels run from A01 through A06. The interactive portfolio supports both [the new case links](https://sebguo.github.io/upf-business-analytics/#A03) and existing numeric bookmarks.
 
 ## Run locally
 

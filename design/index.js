@@ -38,7 +38,7 @@ function indexPage() {
         '<a class="entry" href="#' +
         id +
         '"><div class="snippet"><small><span>UPF / ' +
-        id +
+        caseCode[id] +
         "</span> &nbsp; " +
         area +
         "</small><h2>" +

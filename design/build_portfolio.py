@@ -102,6 +102,11 @@ def fonts():
     return "\n".join(styles)
 
 
+def case_code(i):
+    # Source keys and old hash links are stable across the change of public labels.
+    return {"04": "A01", "05": "A02", "06": "A03", "07": "A04", "08": "A05", "09": "A06"}[i]
+
+
 def render(keys):
     single = len(keys) == 1
     data = {}
@@ -109,9 +114,9 @@ def render(keys):
         nav = '<span class="degree">MSc in Management <span>/</span> Business Analytics</span>'
         payload = "__PAYLOAD__" if keys[0] == "04" else "@@DATA@@"
     else:
-        links = "".join(f'<a href="#{i}"><i>{i}</i>{catalog[i][0]}</a>' for i in keys)
+        links = "".join(f'<a href="#{i}"><i>{case_code(i)}</i>{catalog[i][0]}</a>' for i in keys)
         options = "".join(
-            f'<option value="{i}">{i} · {catalog[i][0]}</option>' for i in keys
+            f'<option value="{i}">{case_code(i)} · {catalog[i][0]}</option>' for i in keys
         )
         links = '<a href="#index">Index</a>' + links
         options = '<option value="index">All cases</option>' + options
