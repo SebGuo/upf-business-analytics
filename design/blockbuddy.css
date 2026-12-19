@@ -1,0 +1,382 @@
+/* The exact cover artwork supplied for the BlockBuddy thesis defence. */
+:root {
+  --thesis-art: url("@@COVER");
+}
+.entry[href="#06"] {
+  color: #f6f9ff;
+  background: #070e1c;
+  position: relative;
+  isolation: isolate;
+  border-top-color: #233c56;
+  overflow: hidden;
+  padding-left: clamp(16px, 1.65vw, 25px);
+  grid-template-columns: 59% 41%;
+}
+.entry[href="#06"] .mini {
+  position: absolute;
+  inset: 0 0 0 43%;
+  background: var(--thesis-art) 90% 72%/206% auto no-repeat;
+  z-index: -1;
+  mask-image: linear-gradient(90deg, transparent 0%, black 46%);
+  transition: transform 0.45s;
+}
+.entry[href="#06"] .snippet {
+  z-index: 1;
+}
+.entry[href="#06"] h2 {
+  color: #f6faff;
+  font-family: var(--sans);
+  font-weight: 700;
+  letter-spacing: -0.055em;
+}
+.entry[href="#06"] small span,
+.entry[href="#06"] .arrow {
+  color: #69deff;
+}
+.entry[href="#06"] small {
+  color: #c1d5ee;
+}
+.entry[href="#06"] p {
+  color: #d1ddee;
+}
+.entry[href="#06"]:hover h2 {
+  color: #91ecff;
+}
+.entry[href="#06"]:hover .mini {
+  transform: scale(1.055);
+}
+.bb {
+  color-scheme: dark;
+  --accent: #60dcff;
+  --ink: #f3f8ff;
+  --slate: #acbed2;
+  --paper: #070c15;
+  --rule: #28364b;
+  --steel: #98aeca;
+  background: radial-gradient(ellipse at 75% 4%, #0a1c32 0, transparent 43%), var(--paper);
+  min-height: 100vh;
+}
+.bb header {
+  background: #070d17;
+  border-color: #1d3044;
+}
+.bb .logo {
+  width: 158px;
+  background: transparent;
+  filter: brightness(0) invert(1);
+  transform: perspective(660px) rotateY(-11deg) rotateX(2deg);
+  transform-origin: left center;
+}
+
+.bb #collection i {
+  color: #91a7be;
+}
+.bb #collection a[aria-current="page"] i {
+  color: inherit;
+}
+.bb #collection a[aria-current="page"]:after,
+.bb #tabs button[aria-pressed="true"]:after {
+  height: 2px;
+  box-shadow: 0 0 14px #2bbcfeaa;
+}
+.bb .skip {
+  background: #121f33;
+}
+.bb .hero {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+}
+.bb .intro {
+  position: relative;
+  z-index: 2;
+}
+.bb .plate {
+  display: block;
+  position: absolute;
+  inset: 0 0 0 40%;
+  width: auto;
+  z-index: -1;
+  background: var(--thesis-art) 91% 72%/187% auto no-repeat;
+  mask-image:
+    linear-gradient(90deg, transparent, black 44%, black 89%, transparent),
+    linear-gradient(180deg, transparent 0%, black 24%, black 75%, transparent);
+  mask-composite: intersect;
+}
+.bb #caseNo:before {
+  box-shadow: 0 0 13px #359fff;
+  background: #5ce2ff;
+}
+.bb #discipline {
+  color: #b6c8dc;
+}
+.bb #discipline:before {
+  background: #3d5c74;
+}
+.bb h1 {
+  font: 700 clamp(48px, 5.3vw, 82px)/1.02 var(--sans);
+  letter-spacing: -0.067em;
+  color: #f4f9ff;
+  background: linear-gradient(173deg, #fff 15%, #afc6e1 60%, #effbff 74%);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin: 15px 0 18px;
+}
+.bb h1 em {
+  font: 400 0.485em/1.16 var(--sans);
+  color: var(--accent);
+  -webkit-text-fill-color: var(--accent);
+  letter-spacing: -0.04em;
+  margin-top: 8px;
+}
+.bb .intro > p {
+  color: #bdcce1;
+  max-width: 480px;
+}
+.bb .credit strong {
+  color: #f3f8ff;
+}
+.bb .credit span {
+  border-color: #3e5874;
+}
+.bb .switch,
+.bb article,
+.bb section,
+.bb .endline {
+  border-color: var(--rule);
+}
+
+.bb #export {
+  color: #00101e;
+  background: linear-gradient(125deg, #92f3ff, #4ac7ff);
+  border-radius: 5px;
+  box-shadow: 0 1px 14px #008dff26;
+}
+.bb #export:hover {
+  background: #d2faff;
+}
+.bb #choose,
+.bb select {
+  background-color: #101d2e;
+  border-color: #354962;
+  color: #f6faff;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 7'%3E%3Cpath fill='none' stroke='%23afe5ff' stroke-width='1.5' d='m1 1 5 5 5-5'/%3E%3C/svg%3E");
+}
+.bb select:hover {
+  border-color: var(--accent);
+}
+.bb .source:before {
+  background: var(--accent);
+  box-shadow: 0 0 9px #26beff;
+}
+.bb .cards {
+  background: linear-gradient(107deg, #122841 0%, #101e31 28%, #0c1726 69%, #101d2e 100%);
+  border: 1px solid #2b4561;
+  border-top-color: #446483;
+  border-radius: 10px;
+  box-shadow:
+    inset 0 1px #90daff0b,
+    0 6px 21px #0108113b;
+}
+.bb .card small {
+  color: #b2c7dc;
+}
+.bb .card strong {
+  font: 700 clamp(24px, 2.4vw, 36px)/1.36 var(--sans);
+  letter-spacing: -0.055em;
+}
+.bb .card:first-child strong {
+  text-shadow: 0 0 22px #00bdff35;
+}
+.bb .card strong.negative {
+  color: #ff95a2;
+  text-shadow: none;
+}
+.bb .note {
+  color: #c7d7e9;
+  padding: 14px 18px;
+  margin: 20px 0 24px;
+  border-left: 2px solid var(--accent);
+  background: linear-gradient(90deg, #0d2136 0%, #08142077 95%);
+}
+.bb h2 {
+  font: 700 clamp(19px, 1.5vw, 24px)/1.25 var(--sans);
+  letter-spacing: -0.035em;
+}
+.bb .key,
+.bb .bar span,
+.bb .endline {
+  color: #bdcfe3;
+}
+.bb .track {
+  border-radius: 3px;
+  background: #1a293e;
+  overflow: hidden;
+}
+.bb .track i {
+  border-radius: 3px;
+}
+.bb .chart text {
+  fill: #b5c5d9;
+}
+.bb .chart circle {
+  stroke: #0a1a2e;
+  stroke-width: 1.5px;
+}
+.bb .chart polyline {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.bb th {
+  background: #111f32;
+  color: #bbd1e8;
+}
+.bb tbody tr:hover {
+  background: #122139;
+}
+.bb td {
+  color: #dbe8f9;
+}
+.bb .scroll {
+  scrollbar-color: #385471 transparent;
+}
+.bb :focus-visible {
+  outline-color: #80e3ff;
+}
+@media (max-width: 1000px) {
+  .bb .logo {
+    width: 148px;
+
+  }
+  .bb .plate {
+    left: 42%;
+    background-size: 212% auto;
+    background-position: 92% 70%;
+  }
+  .bb .intro > p {
+    max-width: 395px;
+  }
+  .entry[href="#06"] .mini {
+    background-size: 230% auto;
+    background-position: 86% 73%;
+    left: 47%;
+  }
+}
+@media (max-width: 760px) {
+  .bb .logo {
+    width: 137px;
+
+  }
+  .bb .plate {
+    left: 46%;
+    background-size: 230% auto;
+  }
+  .bb h1 {
+    font-size: clamp(36px, 6.1vw, 48px);
+  }
+  .bb .card strong {
+    font-size: clamp(21px, 5.5vw, 31px);
+  }
+  .bb .note {
+    margin: 17px 0 19px;
+    padding: 12px 13px;
+  }
+  .entry[href="#06"] {
+    grid-template-columns: 62% 38%;
+  }
+  .entry[href="#06"] .mini {
+    left: 46%;
+    background-size: 218% auto;
+    background-position: 88% 73%;
+  }
+}
+@media (max-width: 570px) {
+  .bb h1 {
+    font-size: clamp(32px, 8.8vw, 48px);
+    margin: 14px 0;
+  }
+  .bb h1 em {
+    font-size: 0.54em;
+  }
+  .bb .plate {
+    left: 49%;
+    top: 20px;
+    bottom: auto;
+    height: clamp(110px, 29vw, 155px);
+    background-size: 232% auto;
+    background-position: 90% 71%;
+  }
+  .bb .intro > p {
+    width: 100%;
+    margin-top: 11px;
+  }
+  .bb .eyebrow {
+    font-size: 9px;
+  }
+  .bb .logo {
+    width: 128px;
+  }
+  .entry[href="#06"] .mini {
+    background-size: 247% auto;
+    mask-image:
+      linear-gradient(90deg, transparent, black 52%),
+      linear-gradient(180deg, transparent 0%, black 24%, black 70%, transparent 100%);
+    mask-composite: intersect;
+  }
+}
+@media (max-width: 370px) {
+  .bb .logo {
+    width: 115px;
+  }
+  .bb h1 {
+    font-size: 30px;
+  }
+  .bb .card strong {
+    font-size: 19px;
+  }
+  .entry[href="#06"] {
+    padding-left: 11px;
+  }
+}
+@media print {
+  .bb {
+    background: #070c15 !important;
+  }
+  .bb .plate {
+    display: block;
+    position: absolute;
+  }
+}
+
+.bb .card strong.shortfall {
+  color: #ffbc83;
+}
+.bb td.negative {
+  color: #ffafbb;
+}
+.bb .card strong.negative {
+  color: #ff93a3;
+}
+.bb .mast a:hover {
+  color: var(--accent);
+}
+.bb #choose {
+  padding-right: 30px;
+}
+.bb #choose option {
+  background: #0d192a;
+  color: white;
+}
+@media (max-width: 570px) {
+  .bb .controls:has(input[type="range"]) label {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .bb .controls:has(input[type="range"]) input {
+    margin: 2px 0;
+  }
+  .bb .controls:has(input[type="range"]) output {
+    float: none;
+  }
+}

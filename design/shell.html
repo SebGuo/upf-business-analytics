@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@@TITLE</title>
+<meta name="description" content="Sebastian Guo’s personal Business Analytics portfolio. Explore UPF-BSM coursework, independent analysis and interactive decision tools.">
+<style>@@FONTS
+@@STYLE</style></head>
+<body>
+<a class="skip" href="#tabs" onclick="event.preventDefault();document.querySelector('main:not([hidden])').focus()">Skip to analysis</a>
+<header><div class="wrap mast">
+<img class="logo" alt="UPF Barcelona School of Management" width="1200" height="324" src="@@LOGO">
+@@NAV
+<a class="byline" href="https://github.com/SebGuo" rel="noopener" target="_blank"><span id="profile">GitHub profile</span><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 14 14 2M3 2h11v11"/></svg></a>
+</div></header>
+<main class="wrap" id="indexpage" tabindex="-1" hidden></main>
+<main class="wrap" id="study" tabindex="-1">
+<div class="hero">
+<div class="intro"><div class="eyebrow"><span id="caseNo"></span><span id="discipline"></span></div>
+<h1 id="title"></h1>
+<div class="credit"><strong>Sebastian Guo</strong><span>2026</span></div>
+<p id="question"></p></div>
+<div class="plate" id="plate" aria-hidden="true"></div>
+</div>
+<div class="switch"><nav id="tabs" aria-label="Analysis views" tabindex="-1"></nav>
+<button id="export" title="Export the table for this view" aria-label="Export table as CSV"><svg viewBox="0 0 18 18" width="16" height="16" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><path d="M9 1v10m-4-4 4 4 4-4M2 11v5h14v-5"/></svg><span>Export CSV</span></button></div>
+<div class="tools"><div class="controls" id="controls"></div><div class="source" id="source"></div></div>
+<div id="view" aria-live="polite"></div>
+<footer><div><b>Study notes</b><p id="notes"></p></div>
+<div class="endline"><span>Personal portfolio · Sebastian Guo</span><span>MSc in Management · Business Analytics &nbsp; / &nbsp; UPF-BSM &nbsp; / &nbsp; 2026</span></div></footer>
+</main>
+<script type="application/json" id="payload">@@JSON</script>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const academic=['#c8102e','#273a50','#66869a','#bb7116'];
+const catalog=@@CATALOG;
+const keys=Object.keys(catalog);
+const payload=JSON.parse(el("payload").textContent);
+@@ART
+@@INDEXCODE
+
+function show(id){
+  const [A,B,C,D]=id==='06'?['#60dcff','#b599ff','#598eff','#ffb67e']:academic;
+  const [short,discipline,first,second,question,source,notes]=catalog[id];
+  el('caseNo').textContent='UPF / '+id;
+  el('discipline').textContent=discipline;
+  el('title').innerHTML=first+' <em>'+second+'</em>';
+  el('question').textContent=question;
+  el('plate').innerHTML=id==='06'?'':plate(id);
+  el('notes').textContent=notes;
+  el('source').textContent=source;
+  document.title=first+' '+second+' | UPF '+id+' · Sebastian Guo';
+  let page=0, exportRows=[];
+  const data=keys.length===1 ? payload : payload[id];
+  @@COMMON
+  switch(id){
+    @@STARTS
+  }
+}
+function route(){
+  const req=location.hash.slice(1);
+  const id=keys.includes(req) ? req : (keys.length===1 ? keys[0] : 'index');
+  if(el('choose')){
+   document.querySelectorAll('#collection a').forEach(a=>a.setAttribute('aria-current',a.hash==='#'+id?'page':'false'));
+   el('choose').value=id;
+  }
+  document.body.classList.toggle('bb',id==='06');
+  el('study').hidden=id==='index';
+  el('indexpage').hidden=id!=='index';
+  el('plate').replaceChildren();
+  el('indexpage').replaceChildren();
+  if(id==='index') indexPage();
+  else show(id);
+  window.scrollTo(0,0);
+}
+if(el('choose')) el('choose').onchange=e=>location.hash=e.target.value;
+window.addEventListener('hashchange',route);
+route();
+</script>
+</body></html>
