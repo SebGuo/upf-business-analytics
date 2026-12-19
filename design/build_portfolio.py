@@ -134,7 +134,9 @@ def render(keys):
     for i in keys:
         src = read(f"cases/{i}.js").rstrip()
         blocks.append("case '" + i + "': {\n" + src + "\nbreak;\n}")
+    briefs = json.loads(read("briefs.json"))
     tokens = {
+        "BRIEFS": dump({i: briefs[i] for i in keys}),
         "LOGO": uri(D / "upf-bsm.png", "image/png"),
         "ART": read("art.js"),
         "INDEXCODE": "" if single else read("index.js"),

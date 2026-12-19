@@ -55,6 +55,7 @@ function indexPage() {
     '<div class="introindex"><div><div class="eyebrow"><span>Business analytics &nbsp; / &nbsp; Portfolio</span></div><h1>Sebastian <em>Guo</em></h1></div><div class="signature">MSc in Management<span>UPF-BSM · Barcelona · 2026</span></div></div>';
   el("indexpage").innerHTML =
     intro +
+    '<div class="sg-overview"><span>From capacity planning to customer retention. Open a case for the business decision, individual contribution and data limits.</span><a class="sg-portfolio" href="https://sebguo.github.io/">Full portfolio ↗</a></div>' +
     '<div class="stories">' +
     books +
     '</div><div class="endline"><span>UPF Barcelona School of Management · Selected coursework and independent extensions</span><span>Python &nbsp; / &nbsp; SQL &nbsp; / &nbsp; Machine learning</span></div>';

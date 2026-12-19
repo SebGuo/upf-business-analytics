@@ -1,6 +1,6 @@
 # Sebastian Guo · Business analytics
 
-**[Open the interactive portfolio ↗](https://sebguo.github.io/upf-business-analytics/)** · [GitHub profile](https://github.com/SebGuo)
+**[Open the interactive portfolio ↗](https://sebguo.github.io/upf-business-analytics/)** · [Professional and academic portfolio](https://sebguo.github.io/) · [GitHub profile](https://github.com/SebGuo)
 
 MSc in Management · Business Analytics · UPF Barcelona School of Management · 2026
 
