@@ -1,22 +1,22 @@
 function indexPage() {
   const copy = {
     "04": [
-      "Financial sentiment",
+      "Sentiment analysis",
       "The negative share of withdrawal posts rises from 20% to 70% in the simulation.",
       "AI & LLM evaluation",
     ],
     "05": [
-      "Network capacity",
+      "Capacity planning",
       "A 10% capacity reserve raises modelled costs by 0.84%. Which sites need it most?",
       "Operations strategy",
     ],
     "06": [
-      "BlockBuddy",
+      "BlockBuddy financial plan",
       "Without ads, the projected year-four profit of €94,280 becomes a €720 loss.",
       "Blockchain strategy",
     ],
     "07": [
-      "Barcelona rentals",
+      "Rental pricing",
       "A 30% price gap flags 1,372 listings. A 50% threshold brings the queue down to 572.",
       "Pricing strategy",
     ],
@@ -26,7 +26,7 @@ function indexPage() {
       "Demand allocation",
     ],
     "09": [
-      "Customer retention",
+      "Churn &amp; retention",
       "The highest-risk fifth accounts for 49.7% of observed churn in the test set.",
       "Predictive analytics",
     ],
@@ -55,7 +55,7 @@ function indexPage() {
     '<div class="introindex"><div><div class="eyebrow"><span>Business analytics &nbsp; / &nbsp; Portfolio</span></div><h1>Sebastian <em>Guo</em></h1></div><div class="signature">MSc in Management<span>UPF-BSM · Barcelona · 2026</span></div></div>';
   el("indexpage").innerHTML =
     intro +
-    '<div class="sg-overview"><span>From capacity planning to customer retention. Open a case for the business decision, individual contribution and data limits.</span><a class="sg-portfolio" href="https://sebguo.github.io/">Full portfolio ↗</a></div>' +
+    '<div class="sg-overview"><span>Choose a dashboard to explore the decision, compare scenarios and review the evidence.</span><a class="sg-portfolio" href="https://github.com/SebGuo/upf-business-analytics">Collection code ↗</a></div>' +
     '<div class="stories">' +
     books +
     '</div><div class="endline"><span>UPF Barcelona School of Management · Selected coursework and independent extensions</span><span>Python &nbsp; / &nbsp; SQL &nbsp; / &nbsp; Machine learning</span></div>';

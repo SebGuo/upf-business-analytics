@@ -23,13 +23,65 @@ body.bb .sg-brief{--h:#7ce6ff;--tx:#cbd6ef;--rule:#394059;--fill:#141b31}
 .sg-overview a{color:#ab1230;white-space:nowrap}
 @media(max-width:850px){.sg-brief .sg-parts,.sg-brief .sg-notes{grid-template-columns:1fr;gap:13px}.sg-brief>summary{display:grid;grid-template-columns:1fr auto;gap:4px 14px;padding:12px 0}.sg-brief>summary:after{grid-column:2;grid-row:1/3}.sg-brief .sg-parts{padding:14px}.sg-overview{display:grid;gap:6px}}
 </style>
+<style>
+.sg-nav{display:flex;align-items:center;gap:6px;flex-shrink:0;font:600 13px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+.sg-nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 10px;gap:5px;color:inherit;text-decoration:none;white-space:nowrap;letter-spacing:-.01em}
+.sg-nav .jump{border:1px solid var(--nav-edge);background:var(--nav-fill);color:var(--accent);border-radius:8px;padding:0 14px}
+.sg-nav a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.sg-nav .jump:hover{background:var(--accent);color:var(--nav-ink)}
+.sg-nav a:not(.jump):hover{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+.sg-nav svg{width:12px;height:12px}
+@media screen and (max-width:680px){
+ .sg-nav{gap:3px;font-size:12px}
+ .sg-nav .jump{padding-inline:10px}
+ .sg-nav a{padding-inline:7px}
+ .sg-nav svg{display:none}
+}
+@media screen and (max-width:540px){
+ .sg-nav .expand{display:none}
+}
+@media screen and (max-width:359px){
+ .sg-nav .jump{padding-inline:7px}
+ .sg-nav a{padding-inline:6px}
+}
+@media print{.sg-nav{display:none}}
+@media screen{
+ .mast{--nav-edge:#e6b9c3;--nav-fill:#fff3f6;--nav-ink:#fff}
+ .bb .mast{--nav-edge:#365c74;--nav-fill:#112535;--nav-ink:#091422}
+ .mast:has(#collection){height:auto;display:grid;grid-template-columns:1fr auto;align-items:center;padding:11px 0 0;gap:10px 0}
+ .mast #collection{grid-area:2/1/3/-1;justify-content:space-between;height:50px;gap:8px;border-top:1px solid var(--rule)}
+ .mast #collection a{font-size:13px;gap:6px;white-space:nowrap;letter-spacing:-.02em}
+ .mast #collection i{display:inline;font-size:11px}
+ .mast #collection .current{color:var(--accent)}
+ .mast .case-select{display:none}
+ .mast .logo,.bb .mast .logo{width:148px}
+ .mast .sg-nav .jump{font-family:var(--sans)}
+}
+@media screen and (max-width:1190px){
+ .mast #collection i{display:none}
+}
+@media screen and (max-width:990px){
+ .mast:has(#collection){padding:9px 0 11px;gap:9px 0}
+ .mast #collection{display:none}
+ .mast :is(#choose,.case-select){display:block;grid-area:2/1/3/-1;width:100%;max-width:none;min-height:44px;background-color:white;font-size:13px}
+ .bb .mast :is(#choose,.case-select){background-color:#101d2e;color:#f6faff;border-color:var(--rule)}
+}
+@media screen and (max-width:540px){
+ .mast .logo,.bb .mast .logo{width:clamp(78px,25vw,125px)}
+ .mast :is(#choose,.case-select){font-size:12px}
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#tabs" onclick="event.preventDefault();document.querySelector('main:not([hidden])').focus()">Skip to analysis</a>
 <header><div class="wrap mast">
 <img class="logo" alt="UPF Barcelona School of Management" width="1200" height="324" src="@@LOGO">
+<nav class="sg-nav" aria-label="Related links">
+    <a class="jump" href="https://sebguo.github.io/global-app-distribution-operations/" aria-label="MEXC dashboards"><span>MEXC<span class="expand"> dashboards</span> →</span></a>
+    <a href="https://github.com/SebGuo" aria-label="Sebastian Guo on GitHub">GitHub <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13L13 3M4 3H13V12"/></svg></a>
+    <a href="https://sebguo.github.io/" aria-label="Sebastian Guo’s portfolio">Portfolio <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13L13 3M4 3H13V12"/></svg></a>
+  </nav>
 @@NAV
-<a class="byline" href="https://github.com/SebGuo" rel="noopener" target="_blank"><span id="profile">GitHub profile</span><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 14 14 2M3 2h11v11"/></svg></a>
 </div></header>
 <main class="wrap" id="indexpage" tabindex="-1" hidden></main>
 <main class="wrap" id="study" tabindex="-1">

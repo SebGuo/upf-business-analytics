@@ -1,6 +1,7 @@
 """Rebuild standalone templates and the offline collections. Run from any folder with Python and pandas."""
 
 import base64
+from html import escape
 import json
 import shutil
 import subprocess
@@ -20,8 +21,8 @@ SLUGS = [
 dirs = {f"{i:02}": ROOT / name for i, name in enumerate(SLUGS, 4)}
 catalog = {
     "04": [
-        "Sentiment",
-        "Applied AI",
+        "Sentiment Analysis",
+        "Customer insights",
         "Financial sentiment",
         "& customer feedback",
         "Which complaints need a closer look? How do language models compare on financial news?",
@@ -29,7 +30,7 @@ catalog = {
         "The customer feedback demo uses fictional platforms and pre-labelled posts. The financial news benchmark reproduces historical group results from June 2026. No live model runs in this dashboard.",
     ],
     "05": [
-        "Capacity",
+        "Capacity Planning",
         "Operations strategy",
         "Network capacity",
         "& operating cost",
@@ -38,16 +39,16 @@ catalog = {
         "A UPF-BSM group assignment with independent extensions. Each scenario re-optimises the network. The original problem specifies cost units without a currency.",
     ],
     "06": [
-        "BlockBuddy",
+        "Financial Planning",
         "Blockchain · Business plan",
         "BlockBuddy",
-        "Financial strategy",
+        "financial plan",
         "Can a blockchain careers platform fund its first five years without advertising?",
         "Master’s thesis · Five-year projections in euros",
         "The business plan provides assumptions for these projections. The stress tests are illustrative. Survey responses describe reported problems and cannot establish willingness to pay.",
     ],
     "07": [
-        "Pricing",
+        "Rental Pricing",
         "Predictive analytics",
         "Barcelona",
         "rental pricing",
@@ -56,8 +57,8 @@ catalog = {
         "The Barcelona coursework snapshot uses dollar notation for posted nightly prices. No listing identifiers or coordinates are embedded.",
     ],
     "08": [
-        "Inventory",
-        "Inventory strategy",
+        "Inventory Planning",
+        "Operations strategy",
         "Size range",
         "& inventory planning",
         "How many sizes should a team stock, and how should it split a fixed purchase across them?",
@@ -65,7 +66,7 @@ catalog = {
         "The study uses group shares from the ANSUR II male sample as proxies for demand. Costs and fit tolerances are illustrative. The sample contains no customer orders or returns.",
     ],
     "09": [
-        "Retention",
+        "Churn & Retention",
         "Customer analytics",
         "Churn risk",
         "& retention strategy",
@@ -110,17 +111,35 @@ def case_code(i):
 def render(keys):
     single = len(keys) == 1
     data = {}
+    # Single cases switch between published dashboards. Collections retain local hash navigation.
+    hub = "https://sebguo.github.io/upf-business-analytics/"
+    options = []
+    links = []
+    for key in ["index", *(catalog if single else keys)]:
+        overview = key == "index"
+        label = "Overview" if overview else escape(catalog[key][0])
+        nav_label = label if overview else f"<i>{case_code(key)}</i>{label}"
+        menu_label = "All UPF dashboards" if overview else f"{case_code(key)} · {label}"
+        if single:
+            slug = dirs[key].name if not overview else None
+            href = hub if overview else f"https://sebguo.github.io/{slug}/"
+            value = href
+        else:
+            href, value = "#" + key, key
+        current = single and key == keys[0]
+        active = ' aria-current="page"' if current else ""
+        selected = " selected" if current else ""
+        links.append(f'<a href="{href}"{active}>{nav_label}</a>')
+        options.append(f'<option value="{value}"{selected}>{menu_label}</option>')
+    control = 'onchange="location.href=this.value"' if single else 'id="choose"'
+    nav = (
+        '<nav id="collection" aria-label="UPF dashboards">' + "".join(links) + "</nav>"
+        f'<select class="case-select" {control} aria-label="Choose a UPF dashboard">'
+        + "".join(options) + "</select>"
+    )
     if single:
-        nav = '<span class="degree">MSc in Management <span>/</span> Business Analytics</span>'
         payload = "__PAYLOAD__" if keys[0] == "04" else "@@DATA@@"
     else:
-        links = "".join(f'<a href="#{i}"><i>{case_code(i)}</i>{catalog[i][0]}</a>' for i in keys)
-        options = "".join(
-            f'<option value="{i}">{case_code(i)} · {catalog[i][0]}</option>' for i in keys
-        )
-        links = '<a href="#index">Index</a>' + links
-        options = '<option value="index">All cases</option>' + options
-        nav = f'<nav id="collection" aria-label="Case studies">{links}</nav><select id="choose" aria-label="Choose a case study">{options}</select>'
         for i in keys:
             path = dirs[i] / ("docs/index.html" if i == "04" else "index.html")
             raw = (
@@ -154,7 +173,10 @@ def render(keys):
         "STARTS": "\n".join(blocks),
         "CATALOG": dump({i: catalog[i] for i in keys}),
         "COMMON": read("common.js"),
-        "TITLE": "Business Analytics · UPF-BSM | Sebastian Guo",
+        "TITLE": (
+            f"{case_code(keys[0])} · {escape(catalog[keys[0]][0])} | UPF-BSM · Sebastian Guo"
+            if single else "Business Analytics · UPF-BSM | Sebastian Guo"
+        ),
     }
     template = read("shell.html")
     for key, value in tokens.items():
